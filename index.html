@@ -42,7 +42,7 @@
     }
     .nav {
       display: flex; align-items: center; justify-content: space-between;
-      height: 68px;
+      height: 68px; position: relative;
     }
     .logo {
       display: flex; align-items: center; gap: 0.55rem;
@@ -55,6 +55,16 @@
     .nav-links { display: flex; gap: 1.75rem; align-items: center; }
     .nav-links a { font-size: 0.95rem; font-weight: 500; color: var(--gray); transition: color 0.2s; }
     .nav-links a:hover { color: var(--navy); }
+    .nav-links a.btn-primary,
+    .nav-links a.btn-primary:hover { color: white; }
+    .nav-toggle {
+      display: none; width: 42px; height: 42px; border: 1.5px solid #e2e8f0;
+      border-radius: 8px; background: white; cursor: pointer;
+      align-items: center; justify-content: center; flex-direction: column; gap: 5px;
+    }
+    .nav-toggle span {
+      display: block; width: 18px; height: 2px; background: var(--navy); border-radius: 2px;
+    }
     .btn {
       display: inline-flex; align-items: center; justify-content: center;
       padding: 0.7rem 1.35rem; border-radius: 8px;
@@ -121,8 +131,19 @@
     .form-group textarea:focus {
       outline: none; border-color: var(--orange);
     }
+    .form-group input:invalid:not(:placeholder-shown):not(:focus),
+    .form-group input.invalid {
+      border-color: #dc2626;
+    }
+    .field-error {
+      display: none; font-size: 0.78rem; color: #dc2626; margin-top: 0.28rem;
+    }
+    .field-error.show { display: block; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
     .form-card .btn { width: 100%; margin-top: 0.35rem; }
+    .form-privacy {
+      font-size: 0.78rem; color: var(--gray); margin-top: 0.7rem; text-align: center;
+    }
 
     /* How it works */
     .section { padding: 4.25rem 0; }
@@ -220,7 +241,7 @@
       flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;
     }
     .footer-logo { display: flex; align-items: center; gap: 0.45rem; }
-    .footer-logo img { height: 28px; width: 28px; filter: brightness(0) invert(1); }
+    .footer-logo img { height: 32px; width: 32px; }
     .footer-logo span { font-weight: 800; font-size: 1.15rem; color: white; }
     .footer-links { display: flex; gap: 1.5rem; }
     .footer-links a:hover { color: var(--orange); }
@@ -236,9 +257,19 @@
       .steps, .services-grid { grid-template-columns: 1fr; }
       .why-grid { grid-template-columns: 1fr; }
       .form-row { grid-template-columns: 1fr; }
-      .nav-links a:not(.btn) { display: none; }
+      .nav-toggle { display: flex; }
+      .nav-links {
+        display: none; position: absolute; top: calc(100% + 1px); left: -1.25rem; right: -1.25rem;
+        background: white; flex-direction: column; align-items: stretch; gap: 0.35rem;
+        padding: 0.85rem 1.25rem 1.1rem; border-bottom: 1px solid #e2e8f0;
+        box-shadow: 0 12px 24px -16px rgba(15,23,42,0.28);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 0.7rem 0.2rem; }
+      .nav-links .btn { width: 100%; margin-top: 0.35rem; }
       .hero { padding: 2.75rem 0 3.25rem; }
       .why-image img { height: 240px; }
+      .footer-links { gap: 0.9rem 1.1rem; flex-wrap: wrap; }
     }
   </style>
 </head>
@@ -251,11 +282,14 @@
         <img src="assets/jamiiz-icon.png" alt="Jamiiz" />
         <span>Jamiiz</span>
       </a>
-      <div class="nav-links">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="site-nav">
         <a href="#services">Services</a>
         <a href="#how">How It Works</a>
         <a href="#request" class="btn btn-primary">Request Service</a>
-      </div>
+      </nav>
     </div>
   </header>
 
@@ -293,16 +327,18 @@
         <form id="service-form" action="https://formspree.io/f/moewkzqb" method="POST">
           <div class="form-group">
             <label for="name">Full Name</label>
-            <input type="text" id="name" name="name" required placeholder="John Smith" />
+            <input type="text" id="name" name="name" required placeholder="John Smith" autocomplete="name" />
           </div>
           <div class="form-row">
             <div class="form-group">
               <label for="phone">Phone</label>
-              <input type="tel" id="phone" name="phone" required placeholder="(602) 555-0123" />
+              <input type="tel" id="phone" name="phone" required placeholder="(602) 555-0123" autocomplete="tel" inputmode="tel" />
+              <p class="field-error" id="phone-error">Enter a 10-digit phone number.</p>
             </div>
             <div class="form-group">
               <label for="zip">ZIP Code</label>
-              <input type="text" id="zip" name="zip" required placeholder="85001" />
+              <input type="text" id="zip" name="zip" required placeholder="85001" autocomplete="postal-code" inputmode="numeric" maxlength="5" />
+              <p class="field-error" id="zip-error">Enter a 5-digit Arizona ZIP code.</p>
             </div>
           </div>
           <div class="form-group">
@@ -323,9 +359,10 @@
           </div>
           <input type="hidden" name="_subject" value="New Jamiiz Service Request" />
           <button type="submit" class="btn btn-primary" id="submit-btn">Submit Request</button>
-          <p id="form-status" style="display:none;font-size:0.9rem;margin-top:0.75rem;text-align:center;font-weight:600;"></p>
+          <p id="form-status" role="status" aria-live="polite" style="display:none;font-size:0.9rem;margin-top:0.75rem;text-align:center;font-weight:600;"></p>
+          <p class="form-privacy">We’ll only use your name, phone, and ZIP to respond to this request.</p>
           <p style="font-size:0.8rem;color:#64748b;margin-top:0.75rem;text-align:center;">
-            Or message us on WhatsApp: <a href="https://wa.me/13232503964" target="_blank" style="color:#f97316;font-weight:600;">(323) 250-3964</a>
+            Or message us on WhatsApp: <a href="https://wa.me/13232503964" target="_blank" rel="noopener noreferrer" style="color:#f97316;font-weight:600;">(323) 250-3964</a>
           </p>
         </form>
       </div>
@@ -472,7 +509,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-logo">
-          <img src="assets/jamiiz-icon.png" alt="Jamiiz" />
+          <img src="assets/jamiiz-icon-footer.png" alt="Jamiiz" />
           <span>Jamiiz</span>
         </div>
         <div class="footer-links">
@@ -493,12 +530,68 @@
     const form = document.getElementById('service-form');
     const status = document.getElementById('form-status');
     const submitBtn = document.getElementById('submit-btn');
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.getElementById('site-nav');
+    const phoneInput = document.getElementById('phone');
+    const zipInput = document.getElementById('zip');
+    const phoneError = document.getElementById('phone-error');
+    const zipError = document.getElementById('zip-error');
+
+    function setMenu(open) {
+      navLinks.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+
+    navToggle.addEventListener('click', function() {
+      setMenu(!navLinks.classList.contains('open'));
+    });
+    navLinks.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() { setMenu(false); });
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') setMenu(false);
+    });
+
+    function phoneDigits(value) {
+      const digits = value.replace(/\D/g, '');
+      return digits.length === 11 && digits.startsWith('1') ? digits.slice(1) : digits;
+    }
+
+    function showFieldError(input, errorEl, show) {
+      input.classList.toggle('invalid', show);
+      errorEl.classList.toggle('show', show);
+    }
+
+    function validateForm() {
+      const phoneOk = phoneDigits(phoneInput.value).length === 10;
+      const zipOk = /^8[5-6][0-9]{3}$/.test(zipInput.value.trim());
+      showFieldError(phoneInput, phoneError, !phoneOk);
+      showFieldError(zipInput, zipError, !zipOk);
+      if (!phoneOk) phoneInput.focus();
+      else if (!zipOk) zipInput.focus();
+      return phoneOk && zipOk;
+    }
+
+    phoneInput.addEventListener('input', function() {
+      if (phoneError.classList.contains('show')) {
+        showFieldError(phoneInput, phoneError, phoneDigits(phoneInput.value).length !== 10);
+      }
+    });
+    zipInput.addEventListener('input', function() {
+      zipInput.value = zipInput.value.replace(/\D/g, '').slice(0, 5);
+      if (zipError.classList.contains('show')) {
+        showFieldError(zipInput, zipError, !/^8[5-6][0-9]{3}$/.test(zipInput.value.trim()));
+      }
+    });
 
     form.addEventListener('submit', async function(e) {
       e.preventDefault();
+      status.style.display = 'none';
+      if (!form.reportValidity() || !validateForm()) return;
+
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending...';
-      status.style.display = 'none';
 
       try {
         const response = await fetch(form.action, {
@@ -512,6 +605,8 @@
           status.style.color = '#059669';
           status.textContent = '✓ Request received! We will contact you shortly.';
           form.reset();
+          showFieldError(phoneInput, phoneError, false);
+          showFieldError(zipInput, zipError, false);
         } else {
           status.style.display = 'block';
           status.style.color = '#dc2626';
