@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jamiiz | Fast HVAC, Plumbing & Electrical in Arizona</title>
+  <meta name="description" content="Need a reliable HVAC, plumbing, or electrical technician in Arizona? Jamiiz connects you with licensed local pros — fast response, clear pricing, quality work." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+  <link rel="apple-touch-icon" href="assets/jamiiz-logo-icon.png" />
+  <style>
+    :root {
+      --navy: #0f172a;
+      --blue: #1e3a5f;
+      --orange: #f97316;
+      --orange-dark: #ea580c;
+      --orange-light: #fff7ed;
+      --gray: #64748b;
+      --light: #f8fafc;
+      --white: #ffffff;
+      --green: #059669;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--navy);
+      line-height: 1.6;
+      background: var(--white);
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 0.55rem;
+    }
+    .logo img { height: 36px; width: 36px; }
+    .logo span {
+      font-weight: 800; font-size: 1.4rem; letter-spacing: -0.5px;
+      color: var(--navy);
+    }
+    .nav-links { display: flex; gap: 1.75rem; align-items: center; }
+    .nav-links a { font-size: 0.95rem; font-weight: 500; color: var(--gray); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--navy); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.7rem 1.35rem; border-radius: 8px;
+      font-weight: 600; font-size: 0.95rem; transition: all 0.2s;
+      border: none; cursor: pointer;
+    }
+    .btn-primary { background: var(--orange); color: white; }
+    .btn-primary:hover { background: var(--orange-dark); transform: translateY(-1px); }
+    .btn-outline { background: transparent; border: 1.5px solid #cbd5e1; color: var(--navy); }
+    .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+    .btn-lg { padding: 0.95rem 1.75rem; font-size: 1.05rem; }
+
+    /* Hero */
+    .hero {
+      padding: 4rem 0 4.5rem;
+      background: linear-gradient(160deg, #fff7ed 0%, #f1f5f9 55%, #e0f2fe 100%);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.75rem; align-items: center;
+    }
+    .hero h1 {
+      font-size: 2.7rem; font-weight: 800; line-height: 1.15;
+      letter-spacing: -1px; margin-bottom: 1.1rem;
+    }
+    .hero h1 span { color: var(--orange); }
+    .hero-sub {
+      font-size: 1.12rem; color: var(--gray); margin-bottom: 1.6rem;
+      max-width: 460px;
+    }
+    .hero-ctas { display: flex; gap: 0.9rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
+    .trust-row {
+      display: flex; gap: 1.4rem; flex-wrap: wrap;
+      font-size: 0.9rem; color: var(--gray); font-weight: 500;
+    }
+    .trust-row span { display: flex; align-items: center; gap: 0.35rem; }
+    .trust-row svg { width: 18px; height: 18px; color: var(--green); }
+
+    /* Form card */
+    .form-card {
+      background: white; border-radius: 16px;
+      box-shadow: 0 20px 40px -12px rgba(15,23,42,0.12);
+      padding: 1.75rem; border: 1px solid #e2e8f0;
+    }
+    .form-card h3 {
+      font-size: 1.2rem; font-weight: 700; margin-bottom: 0.3rem;
+    }
+    .form-card > p { font-size: 0.9rem; color: var(--gray); margin-bottom: 1.2rem; }
+    .form-group { margin-bottom: 0.85rem; }
+    .form-group label {
+      display: block; font-size: 0.85rem; font-weight: 600;
+      margin-bottom: 0.3rem; color: var(--navy);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: 0.7rem 0.85rem;
+      border: 1.5px solid #e2e8f0; border-radius: 8px;
+      font-size: 0.95rem; font-family: inherit;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none; border-color: var(--orange);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .form-card .btn { width: 100%; margin-top: 0.35rem; }
+
+    /* How it works */
+    .section { padding: 4.25rem 0; }
+    .section-header { text-align: center; margin-bottom: 2.5rem; }
+    .section-header h2 {
+      font-size: 1.85rem; font-weight: 800; letter-spacing: -0.5px;
+      margin-bottom: 0.45rem;
+    }
+    .section-header p { color: var(--gray); font-size: 1.05rem; max-width: 520px; margin: 0 auto; }
+    .steps {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+    .step {
+      background: var(--light); border-radius: 14px; padding: 1.75rem 1.4rem;
+      text-align: center; border: 1px solid #e2e8f0;
+    }
+    .step-num {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--orange); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1.1rem; margin: 0 auto 1rem;
+    }
+    .step h3 { font-size: 1.12rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .step p { font-size: 0.93rem; color: var(--gray); }
+
+    /* Services */
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+    .service-card {
+      border: 1.5px solid #e2e8f0; border-radius: 14px;
+      overflow: hidden; transition: all 0.2s; background: white;
+    }
+    .service-card:hover {
+      border-color: var(--orange); box-shadow: 0 12px 28px -8px rgba(249,115,22,0.18);
+      transform: translateY(-3px);
+    }
+    .service-card img {
+      width: 100%; height: 160px; object-fit: cover; display: block;
+    }
+    .service-body { padding: 1.35rem 1.35rem 1.5rem; }
+    .service-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .service-card p { font-size: 0.9rem; color: var(--gray); margin-bottom: 0.8rem; }
+    .service-card ul { list-style: none; }
+    .service-card li {
+      font-size: 0.87rem; color: var(--navy); padding: 0.18rem 0;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .service-card li::before {
+      content: "✓"; color: var(--orange); font-weight: 700;
+    }
+
+    /* Why us */
+    .why-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center;
+    }
+    .why-image {
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 15px 35px -10px rgba(15,23,42,0.15);
+    }
+    .why-image img { width: 100%; height: 340px; object-fit: cover; display: block; }
+    .why-items { display: flex; flex-direction: column; gap: 1rem; }
+    .why-item {
+      display: flex; gap: 1rem; padding: 1.1rem 1.2rem;
+      background: var(--orange-light); border-radius: 12px;
+      border: 1px solid #ffedd5;
+    }
+    .why-icon {
+      width: 38px; height: 38px; min-width: 38px; border-radius: 10px;
+      background: var(--orange); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1rem;
+    }
+    .why-item h4 { font-size: 1.02rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .why-item p { font-size: 0.88rem; color: var(--gray); }
+
+    /* CTA band */
+    .cta-band {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      color: white; padding: 3.5rem 0;
+      text-align: center;
+    }
+    .cta-band h2 { font-size: 1.85rem; font-weight: 800; margin-bottom: 0.55rem; }
+    .cta-band p { color: #94a3b8; margin-bottom: 1.5rem; font-size: 1.05rem; }
+    .cta-band .btn-primary { background: var(--orange); }
+    .cta-band .btn-primary:hover { background: var(--orange-dark); }
+
+    /* Footer */
+    footer {
+      background: #0f172a; color: #94a3b8; padding: 2.5rem 0 1.75rem;
+      font-size: 0.9rem;
+    }
+    .footer-grid {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;
+    }
+    .footer-logo { display: flex; align-items: center; gap: 0.45rem; }
+    .footer-logo img { height: 28px; width: 28px; filter: brightness(0) invert(1); }
+    .footer-logo span { font-weight: 800; font-size: 1.15rem; color: white; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a:hover { color: var(--orange); }
+    .footer-bottom {
+      border-top: 1px solid #1e293b; padding-top: 1.25rem;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+    }
+
+    /* Mobile */
+    @media (max-width: 800px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 2.25rem; }
+      .hero h1 { font-size: 2.05rem; }
+      .steps, .services-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links a:not(.btn) { display: none; }
+      .hero { padding: 2.75rem 0 3.25rem; }
+      .why-image img { height: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">
+        <img src="assets/jamiiz-icon.png" alt="Jamiiz" />
+        <span>Jamiiz</span>
+      </a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#how">How It Works</a>
+        <a href="#request" class="btn btn-primary">Request Service</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Need a tech <span>fast</span>?<br>We’ve got you.</h1>
+        <p class="hero-sub">
+          Jamiiz connects Arizona homeowners with licensed HVAC, plumbing, and electrical technicians — quickly and reliably.
+        </p>
+        <div class="hero-ctas">
+          <a href="#request" class="btn btn-primary btn-lg">Request a Technician</a>
+          <a href="tel:3232503964" class="btn btn-outline btn-lg">Call (323) 250-3964</a>
+        </div>
+        <div class="trust-row">
+          <span>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            Licensed technicians
+          </span>
+          <span>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            Fast response
+          </span>
+          <span>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            Clear pricing
+          </span>
+        </div>
+      </div>
+
+      <div class="form-card" id="request">
+        <h3>Request Service</h3>
+        <p>Tell us what you need. We’ll match you with a local pro.</p>
+        <form id="service-form" action="https://formspree.io/f/moewkzqb" method="POST">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required placeholder="John Smith" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" required placeholder="(602) 555-0123" />
+            </div>
+            <div class="form-group">
+              <label for="zip">ZIP Code</label>
+              <input type="text" id="zip" name="zip" required placeholder="85001" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="service">Service Needed</label>
+            <select id="service" name="service" required>
+              <option value="">Select a service</option>
+              <option value="hvac-repair">HVAC / AC Repair</option>
+              <option value="hvac-install">HVAC Installation</option>
+              <option value="hvac-maintenance">HVAC Maintenance</option>
+              <option value="plumbing">Plumbing</option>
+              <option value="electrical">Electrical</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="details">Brief Description (optional)</label>
+            <textarea id="details" name="details" rows="2" placeholder="e.g. AC not cooling, strange noise..."></textarea>
+          </div>
+          <input type="hidden" name="_subject" value="New Jamiiz Service Request" />
+          <button type="submit" class="btn btn-primary" id="submit-btn">Submit Request</button>
+          <p id="form-status" style="display:none;font-size:0.9rem;margin-top:0.75rem;text-align:center;font-weight:600;"></p>
+          <p style="font-size:0.8rem;color:#64748b;margin-top:0.75rem;text-align:center;">
+            Or message us on WhatsApp: <a href="https://wa.me/13232503964" target="_blank" style="color:#f97316;font-weight:600;">(323) 250-3964</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-header">
+        <h2>How It Works</h2>
+        <p>Simple process. Fast results.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Tell Us What You Need</h3>
+          <p>Submit a quick request or call us. We gather the details about your issue.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>We Match You Fast</h3>
+          <p>We connect you with a licensed local technician who can handle the job.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Get It Done</h3>
+          <p>The tech arrives, does the work, and you get clear communication throughout.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section" id="services" style="background: #f8fafc;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Services We Cover</h2>
+        <p>HVAC, plumbing, and electrical — matched to the right local pro.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <img src="assets/hvac.jpg" alt="HVAC services in Arizona" />
+          <div class="service-body">
+            <h3>HVAC</h3>
+            <p>Heating and cooling when Arizona heat (or winter) hits hard.</p>
+            <ul>
+              <li>AC repair & diagnostics</li>
+              <li>System installation</li>
+              <li>Maintenance & tune-ups</li>
+              <li>Heat pump service</li>
+            </ul>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="assets/plumbing.jpg" alt="Plumbing services" />
+          <div class="service-body">
+            <h3>Plumbing</h3>
+            <p>Leaks, clogs, water heaters, and everyday plumbing issues.</p>
+            <ul>
+              <li>Leak detection & repair</li>
+              <li>Water heater service</li>
+              <li>Drain cleaning</li>
+              <li>Fixture installation</li>
+            </ul>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="assets/electrical.jpg" alt="Electrical services" />
+          <div class="service-body">
+            <h3>Electrical</h3>
+            <p>Safe, licensed electrical work for your home.</p>
+            <ul>
+              <li>Outlet & switch repair</li>
+              <li>Panel upgrades</li>
+              <li>Lighting installation</li>
+              <li>Safety inspections</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Jamiiz -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Why Homeowners Choose Jamiiz</h2>
+        <p>We focus on speed, reliability, and clear communication.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-image">
+          <img src="assets/technician.jpg" alt="Licensed technician at work" />
+        </div>
+        <div class="why-items">
+          <div class="why-item">
+            <div class="why-icon">1</div>
+            <div>
+              <h4>Fast Matching</h4>
+              <p>We move quickly to connect you with an available licensed technician in your area.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-icon">2</div>
+            <div>
+              <h4>Licensed Local Pros</h4>
+              <p>We work with vetted technicians and small shops who know Arizona homes.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-icon">3</div>
+            <div>
+              <h4>Clear Communication</h4>
+              <p>You stay informed from request to completion — no guessing games.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-icon">4</div>
+            <div>
+              <h4>One Place to Start</h4>
+              <p>Whether it’s AC, plumbing, or electrical — start here and we’ll handle the matching.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band">
+    <div class="container">
+      <h2>Ready to get it fixed?</h2>
+      <p>Request a technician now or call us directly.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="#request" class="btn btn-primary btn-lg">Request Service</a>
+        <a href="tel:3232503964" class="btn btn-outline btn-lg" style="border-color:#475569;color:white;">(323) 250-3964</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo">
+          <img src="assets/jamiiz-icon.png" alt="Jamiiz" />
+          <span>Jamiiz</span>
+        </div>
+        <div class="footer-links">
+          <a href="#services">Services</a>
+          <a href="#how">How It Works</a>
+          <a href="#request">Request Service</a>
+          <a href="tel:3232503964">(323) 250-3964</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Jamiiz. Serving Arizona homeowners.</span>
+        <span>HVAC · Plumbing · Electrical</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('service-form');
+    const status = document.getElementById('form-status');
+    const submitBtn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      status.style.display = 'none';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          status.style.display = 'block';
+          status.style.color = '#059669';
+          status.textContent = '✓ Request received! We will contact you shortly.';
+          form.reset();
+        } else {
+          status.style.display = 'block';
+          status.style.color = '#dc2626';
+          status.textContent = 'Something went wrong. Please call or WhatsApp us: (323) 250-3964';
+        }
+      } catch (err) {
+        status.style.display = 'block';
+        status.style.color = '#dc2626';
+        status.textContent = 'Network error. Please call or WhatsApp us: (323) 250-3964';
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Request';
+    });
+  </script>
+</body>
+</html>
